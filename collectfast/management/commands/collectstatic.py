@@ -88,8 +88,6 @@ class Command(collectstatic.Command):
         # type: (Any, Any) -> Optional[str]
         """Override handle to suppress summary output."""
         ret = super().handle(**options)
-        if not self.collectfast_enabled:
-            return ret
         return "{} static file{} copied.".format(
             self.num_copied_files, "" if self.num_copied_files == 1 else "s"
         )
