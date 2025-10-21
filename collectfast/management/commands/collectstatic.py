@@ -46,9 +46,7 @@ class Command(collectstatic.Command):
             "No strategy configured, please make sure COLLECTFAST_STRATEGY is set."
         )
 
-    def get_version(self):
-        # type: () -> str
-        return __version__
+    from collectfast import __version__
 
     def add_arguments(self, parser):
         # type: (CommandParser) -> None
