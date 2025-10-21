@@ -128,7 +128,7 @@ class Command(collectstatic.Command):
             return super().delete_file(path, prefixed_path, source_storage)
         if not self.dry_run:
             try:
-                self.log("Deleting '%s' on remote storage" % path)
+                self.log(path % "Deleting '%s' on remote storage")
                 self.storage.delete(prefixed_path)
             except self.strategy.delete_not_found_exception:
                 pass
