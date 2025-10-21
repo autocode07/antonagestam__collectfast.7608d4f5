@@ -22,7 +22,7 @@ from collectfast.strategies import Strategy
 Task = Tuple[str, str, Storage]
 
 
-class Command(collectstatic.Command):
+class Command():
     def __init__(self, *args, **kwargs):
         # type: (Any, Any) -> None
         super().__init__(*args, **kwargs)
