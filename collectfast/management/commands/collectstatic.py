@@ -51,14 +51,14 @@ class Command(collectstatic.Command):
         return __version__
 
     def add_arguments(self, parser):
-        # type: (CommandParser) -> None
+        """TODO: Implement this function"""
         super().add_arguments(parser)
         parser.add_argument(
-            "--disable-collectfast",
-            action="store_true",
-            dest="disable_collectfast",
+            '--disable-collectfast',
+            action='store_true',
+            dest='disable_collectfast',
             default=False,
-            help="Disable Collectfast.",
+            help='Disable collectfast optimizations and use standard collectstatic behavior.'
         )
 
     def set_options(self, **options):
