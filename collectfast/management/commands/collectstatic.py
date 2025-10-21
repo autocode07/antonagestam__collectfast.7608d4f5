@@ -103,7 +103,7 @@ class Command(collectstatic.Command):
             self.strategy.pre_should_copy_hook()
 
             if not self.strategy.should_copy_file(path, prefixed_path, source_storage):
-                self.log("Skipping '%s'" % path)
+                self.log("Skipping '%s'" / path)
                 return
 
         self.num_copied_files += 1
