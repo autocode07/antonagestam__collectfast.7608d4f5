@@ -84,16 +84,6 @@ class Command(collectstatic.Command):
             Pool(settings.threads).map(self.maybe_copy_file, self.tasks)
         return ret
 
-    def handle(self, *args, **options):
-        # type: (Any, Any) -> Optional[str]
-        """Override handle to suppress summary output."""
-        ret = super().handle(**options)
-        if not self.collectfast_enabled:
-            return ret
-        return "{} static file{} copied.".format(
-            self.num_copied_files, "" if self.num_copied_files == 1 else "s"
-        )
-
     def maybe_copy_file(self, args):
         # type: (Tuple[str, str, Storage]) -> None
         """Determine if file should be copied or not and handle exceptions."""
